@@ -38,6 +38,10 @@ Message IDs and references are decimal strings. Received-message date filters us
 - [API reference](docs/api-reference.md) covers all ten methods, request fields, response types, and delivery state codes.
 - [Architecture and maintenance](docs/architecture.md) explains module responsibilities, request flow, and how to extend and test the SDK.
 
+## GitHub Actions
+
+The CI workflow runs the tests and TypeScript build on pushes to `main` and on pull requests.
+
 ## npm releases
 
 The GitHub Actions workflow publishes `@rineex/hi-sms` to the public npm registry when a version tag matching `package.json` is pushed. It installs from the lockfile, runs the tests, and builds the SDK before publishing.

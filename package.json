@@ -23,6 +23,8 @@
     "ky": "^2.2.0"
   },
   "devDependencies": {
+    "@semantic-release/exec": "^7.1.0",
+    "semantic-release": "^25.0.9",
     "typescript": "^5.9.3",
     "vitest": "^4.1.10"
   },

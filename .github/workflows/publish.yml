@@ -1,45 +1,38 @@
-name: Stage npm release
+name: Semantic release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
   workflow_dispatch:
-    inputs:
-      version:
-        description: Package version to stage, such as 0.1.0
-        required: true
-        type: string
 
 permissions:
   contents: read
 
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - name: Verify release version
-        env:
-          RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
-        run: |
-          expected="$(node -p 'require("./package.json").version')"
-          if [[ "${RELEASE_VERSION#v}" != "$expected" ]]; then
-            echo "Expected package version $expected, got $RELEASE_VERSION"
-            exit 1
-          fi
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Stage package with npm Trusted Publishing
-        run: npm exec --yes --package=npm@11.15.0 -- npm stage publish --access public
+      - name: Stage package and create GitHub release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm exec -- semantic-release

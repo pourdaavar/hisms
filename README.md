@@ -44,8 +44,6 @@ The CI workflow runs the tests and TypeScript build on pushes to `main` and on p
 
 ## npm releases
 
-The GitHub Actions workflow publishes `@rineex/hi-sms` to the public npm registry when a version tag matching `package.json` is pushed. It installs from the lockfile, runs the tests, and builds the SDK before publishing.
+The GitHub Actions workflow stages a public release of `@rineex/hi-sms` when a version tag matching `package.json` is pushed. You can also run **Stage npm release** manually with the package version to retry a release. The workflow installs from the lockfile, runs the tests, and builds the SDK before staging it.
 
-For the first release, an npm account with publish access to the `@rineex` scope must run `npm ci`, `npm test`, `npm run build`, and `npm publish --access public` from the release commit. Once the package exists, configure its npm trusted publisher for GitHub Actions, using owner `pourdaavar`, repository `hisms`, and workflow filename `publish.yml`.
-
-For subsequent releases, update the package and lockfile version on the release commit, then push the corresponding tag, for example `v0.1.1`. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+Configure npm Trusted Publishing for owner `pourdaavar`, repository `hisms`, workflow `publish.yml`, and permission `npm stage publish`. After CI stages the version, an npm maintainer approves it with 2FA in **Staged Packages** on npmjs.com or with `npm stage approve <stage-id>`. [npm staged publishing](https://docs.npmjs.com/staged-publishing/)

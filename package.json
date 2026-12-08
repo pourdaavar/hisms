@@ -1,6 +1,18 @@
 {
   "name": "@rineex/hi-sms",
   "version": "0.1.0",
+  "keywords": [
+    "hisms",
+    "hi-sms",
+    "sms",
+    "sms-api",
+    "sms-gateway",
+    "bulk-sms",
+    "delivery-status",
+    "typescript",
+    "nodejs",
+    "sdk"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -35,5 +47,6 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
-  }
+  },
+  "license": "Apache-2.0"
 }

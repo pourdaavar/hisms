@@ -58,3 +58,7 @@ Semantic-release runs on `main` after tests and the TypeScript build pass. It us
 The npm Trusted Publisher for `@rineex/hi-sms` uses owner `pourdaavar`, repository `hisms`, workflow `publish.yml`, and permission `npm stage publish`. An npm maintainer approves each staged version with 2FA in **Staged Packages** on npmjs.com or with `npm stage approve <stage-id>`. [npm staged publishing](https://docs.npmjs.com/staged-publishing/)
 
 If staging fails, rerun **Semantic release** on `main`. If npm accepted a stage but GitHub failed before creating the tag, review the existing stage and reject it before retrying the workflow for that version.
+
+## License
+
+[Apache License 2.0](LICENSE)

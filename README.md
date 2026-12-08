@@ -1,12 +1,18 @@
 # HiSMS TypeScript SDK
 
-A Ky-based client for the HiSMS REST API. Requires Node.js 22 or later.
+Send SMS, read incoming messages, check delivery status, and look up account credit with the HiSMS REST API. Supports Node.js 22 or later.
+
+[npm package](https://www.npmjs.com/package/@rineex/hi-sms) · [API reference](docs/api-reference.md) · [GitHub issues](https://github.com/pourdaavar/hisms/issues)
+
+## Install
 
 ```sh
-npm ci
-npm test
-npm run build
+npm install @rineex/hi-sms
 ```
+
+## Quick start
+
+Set `HISMS_USERNAME` and `HISMS_PASSWORD` in your environment and use your HiSMS service base URL.
 
 ```ts
 import { HiSmsClient } from '@rineex/hi-sms';
@@ -37,6 +43,14 @@ Message IDs and references are decimal strings. Received-message date filters us
 
 - [API reference](docs/api-reference.md) covers all ten methods, request fields, response types, and delivery state codes.
 - [Architecture and maintenance](docs/architecture.md) explains module responsibilities, request flow, and how to extend and test the SDK.
+
+## Development
+
+```sh
+npm ci
+npm test
+npm run build
+```
 
 ## GitHub Actions
 

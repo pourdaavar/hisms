@@ -51,13 +51,3 @@ npm ci
 npm test
 npm run build
 ```
-
-## GitHub Actions
-
-The CI workflow runs the tests and TypeScript build on pushes to `main` and on pull requests.
-
-## npm releases
-
-The GitHub Actions workflow stages a public release of `@rineex/hi-sms` when a version tag matching `package.json` is pushed. You can also run **Stage npm release** manually with the package version to retry a release. The workflow installs from the lockfile, runs the tests, and builds the SDK before staging it.
-
-Configure npm Trusted Publishing for owner `pourdaavar`, repository `hisms`, workflow `publish.yml`, and permission `npm stage publish`. After CI stages the version, an npm maintainer approves it with 2FA in **Staged Packages** on npmjs.com or with `npm stage approve <stage-id>`. [npm staged publishing](https://docs.npmjs.com/staged-publishing/)
